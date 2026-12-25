@@ -1,176 +1,93 @@
-@import url('https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&display=swap');
-
-
+@font-face{
+    font-family: 'Readex Pro';
+    src: url('../assets/fonts/readex-pro-latin-wght-normal.woff2') format('woff2');
+    font-weight: 160 700;
+    font-display: swap;
+}
 
 :root{
-        --mainTextColor-light:#000;
-        --secondaryTextColor-light:rgb(51 51 51);
-        --mainLinkColor-light:#0da2b8;
-        --mainBorderColor-light:rgb(218, 218, 218);
-        --mainBgColor-light:rgb(249, 250,251);
-    
-        --mainTextColor-dark:#fff;
-        --secondaryTextColor-dark:#adb0b1;
-        --mainLinkColor-dark:rgb(30, 190,214);
-        --mainBorderColor-dark:#2b3031;
-        --mainBgColor-dark:#131415;
-    
-        --mainTextColor:var(--mainTextColor-dark);
-        --secondaryTextColor:var(--secondaryTextColor-dark);
-        --mainLinkColor:var(--mainLinkColor-dark);
-        --mainBorderColor:var(--mainBorderColor-dark);
-        --mainBgColor:var(--mainBgColor-dark);
+    color-scheme: dark;
+    --mainTextColor: #fff;
+    --secondaryTextColor: #b9bdbe;
+    --mainLinkColor: rgb(30, 190, 214);
+    --mainBorderColor: #2b3031;
+    --cardBgColor: #1b1e1f;
+    --mainBgColor: #131415;
 }
 
-
-*{
-    font-family: 'Readex pro';
-    line-height: 1.5em;
-    box-sizing: border-box;
-    color: var(--mainTextColor);
-}
+*{ box-sizing: border-box; }
 
 body{
-    background-color: var(--mainBgColor-dark);
-}
-
-p, span, li{
+    margin: 0;
+    padding: 1.5rem 1.25rem 4rem;
+    background-color: var(--mainBgColor);
     color: var(--secondaryTextColor);
-    font-size: 1em;
-}
-a{
-    text-decoration: none;
-    color: var(--mainTextColor);
-    font-size: 500;
+    font-family: 'Readex Pro', system-ui, sans-serif;
+    font-weight: 300;
+    line-height: 1.6;
 }
 
-li{
-    line-height: 1.9em;
-}
-#container--main{
-    max-width: 700px;
-    margin: 0 auto;
-}
-.section--page{
-    padding-top: 1em;
-    padding-bottom: 1em;
+#container--main{ max-width: 720px; margin: 0 auto; }
+.section--page{ padding: 1.25rem 0; }
 
-}
-#wrapper--hero{
+h1, h2, h3{ color: var(--mainTextColor); text-wrap: balance; }
+h2{ font-size: 1.5rem; margin: 0 0 1rem; }
+h3{ font-size: 1.05rem; font-weight: 500; margin: 0 0 .25rem; }
+p{ margin: 0 0 .5rem; }
+a{ color: var(--mainTextColor); text-underline-offset: .25em; }
+a:hover{ color: var(--mainLinkColor); }
+a:focus-visible{ outline: 2px solid var(--mainLinkColor); outline-offset: 3px; }
+ul{ margin: .75rem 0 0; padding-left: 1.2rem; }
+li{ margin-bottom: .4rem; }
+.dates{ color: var(--mainLinkColor); font-size: .9rem; font-weight: 400; white-space: nowrap; }
+
+#wrapper--hero{ display: flex; align-items: center; gap: 3rem; }
+#profile-pic{ width: 150px; height: 150px; border-radius: 50%; flex: none; }
+#user-name{ font-size: 3rem; line-height: 1.05; margin: 0 0 1rem; }
+#role{ color: var(--mainLinkColor); font-weight: 400; }
+
+#socials--list{ display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; padding: .5rem 0; }
+
+.card--resume{
     display: flex;
     align-items: center;
-    gap:4em;
-}
-#user-name{
-    font-size: 3em;
-    line-height: 1em;
-
-}
-#bio, a{
-    font-weight: 300;
-}
-
-#profile-pic{
-    border-radius: 150px;
-    width: 150px;
-    height: 150px;
-    object-fit: cover;
-    border-radius: 50%;
-}
-#email{
-    color: var(--maintextColor);
-}
-#socials--list{
-    display: flex;
-    justify-content: flex-start;
-    column-gap: 1em;
-    flex-wrap: wrap;
-}
-
-#socials--list a{
-    font-weight: 300;
-    font-size: 0.9em;
-    color: var(--secondaryTextColor);
-    transition: 0.2s;
-}
-#socials--list a:hover{
-    font-weight: 100;
-    color: var(--mainLinkColor);
-    font-size: 0.9em;
-}
-
-#qualifications--list{
-    list-style: none;
-    
-}
-#wrapper--techstack__items{
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1em;
-    font-size: 0.9em;
-}
-.card--techstack{
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 1.25rem 1.5rem;
+    background: var(--cardBgColor);
     border: 1px solid var(--mainBorderColor);
-    padding: 0.5em 1em;
-    border-radius: 5px;
+    border-radius: 8px;
 }
-.card--work-history{
-    border-left: 1px solid var(--mainBorderColor-dark);
-    margin-top: 3em;
-    margin-bottom: 3em;
-    padding-left: 2em;
+.card--resume h2{ font-size: 1.15rem; margin-bottom: .25rem; }
+.card--resume p{ margin: 0; }
+.button{
+    flex: none;
+    padding: .7rem 1.2rem;
+    border-radius: 6px;
+    background: var(--mainLinkColor);
+    color: #0b1416;
+    font-weight: 500;
+    text-decoration: none;
 }
-.Study--history{
-    border-left: 1px solid var(--mainBorderColor-dark);
-    margin-top: 3em;
-    margin-bottom: 3em;
-    padding-left: 2em;
+.button:hover{ background: #6fdcea; color: #0b1416; }
 
-
-}
-
-.line-break{
-    background-color:var(--mainBorderColor);
-    height: 1px;
-
-}
-.card--project{
-    padding-top: 1em;
-    padding-bottom: 1em;
+#skills--list{ margin: 0; }
+#skills--list div{
+    display: grid;
+    grid-template-columns: 13rem 1fr;
+    gap: 1rem;
+    padding: .7rem 0;
     border-top: 1px solid var(--mainBorderColor);
 }
-.card--project a{
-    color: var(--mainTextColor);
-    transition: .3s;
+dt{ color: var(--mainTextColor); font-weight: 400; }
+dd{ margin: 0; }
 
-}
-.card--project a:hover{
-    color: var(--mainTextColor);
+.card--work-history{ margin-bottom: 2rem; }
+.card--project{ padding: 1rem 0; border-top: 1px solid var(--mainBorderColor); }
 
-}
-
-@media(max-width:500px){
-    #wrapper--hero{
-        flex-direction: column;
-        gap: 1em;
-    }
-    #profile-pic{
-        width: 200px;
-        height: 200px;
-    }
-    .section--page{
-        padding-top: 1em;
-        padding-bottom: 1em;
-    }
-
-    .card--work-history{
-            border-left: none;
-            padding-left: 0;
-    }
-    .Study--history{
-        border-left: none;
-        padding-left: 0;
-
-    }
-    
+@media (max-width: 560px){
+    #wrapper--hero{ flex-direction: column; align-items: flex-start; gap: 1.5rem; }
+    #user-name{ font-size: 2.4rem; }
+    .card--resume{ flex-direction: column; align-items: flex-start; }
+    #skills--list div{ grid-template-columns: 1fr; gap: .1rem; }
 }
